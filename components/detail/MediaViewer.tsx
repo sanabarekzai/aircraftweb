@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import Image from 'next/image';
 import { PlayCircle, Image as ImageIcon } from 'lucide-react';
 
 interface AircraftImage {
@@ -90,12 +91,13 @@ export function MediaViewer({ youtubeId, images }: MediaViewerProps) {
                   className="group relative aspect-square bg-slate-800/50 rounded-lg overflow-hidden hover:scale-105 transition-transform duration-200 focus-visible:ring-2 focus-visible:ring-accent-cyan focus-visible:outline-none"
                   aria-label={`View ${image.caption || 'image'}`}
                 >
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
+                  <Image
                     src={image.url}
                     alt={image.caption || 'Aircraft image'}
-                    className="w-full h-full object-cover"
-                    loading="lazy"
+                    fill
+                    sizes="(max-width: 768px) 50vw, 120px"
+                    unoptimized
+                    className="object-cover"
                   />
                   
                   <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-200 flex items-center justify-center">
@@ -140,10 +142,12 @@ export function MediaViewer({ youtubeId, images }: MediaViewerProps) {
             &times;
           </button>
           
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
+          <Image
             src={selectedImage}
             alt="Full size"
+            width={1280}
+            height={720}
+            unoptimized
             className="max-w-full max-h-full object-contain rounded-lg"
           />
         </div>

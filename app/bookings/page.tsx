@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useCallback } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { useAuth } from '@/context/AuthContext';
 import { useToast } from '@/lib/toast';
 
@@ -221,9 +222,12 @@ export default function BookingsPage() {
                 <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
                   <div className="flex items-center gap-4">
                     {booking.aircraft.images && booking.aircraft.images.length > 0 ? (
-                      <img
+                      <Image
                         src={booking.aircraft.images[0].url}
                         alt={booking.aircraft.name}
+                        width={80}
+                        height={80}
+                        unoptimized
                         className="w-20 h-20 object-cover rounded-lg"
                       />
                     ) : (

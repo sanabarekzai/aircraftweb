@@ -1,7 +1,5 @@
 import { NextResponse } from 'next/server';
-import { cookies } from 'next/headers';
-import { getIronSession } from 'iron-session';
-import { sessionOptions, SessionData } from '@/lib/session';
+import { SessionData } from '@/lib/session';
 import { prisma } from '@/lib/prisma';
 import { z, ZodError } from 'zod';
 import bcrypt from 'bcryptjs';

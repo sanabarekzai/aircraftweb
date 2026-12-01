@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import Image from 'next/image';
 import { useState } from 'react';
 import { Heart } from 'lucide-react';
 import { useAuth } from '@/context/AuthContext';
@@ -84,12 +85,13 @@ export function AircraftCard({
     <div className="bg-panel rounded-lg overflow-hidden shadow-sm hover:shadow-md transition-shadow duration-200 group">
       <div className="relative aspect-video bg-slate-700/50">
         {coverImage && !coverImage.url.startsWith('TODO_VERIFY_') ? (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img
+          <Image
             src={coverImage.url}
             alt={`Aircraft ${name}`}
-            className="w-full h-full object-cover"
-            loading="lazy"
+            fill
+            sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+            unoptimized
+            className="object-cover"
           />
         ) : (
           <div className="w-full h-full flex items-center justify-center bg-slate-800/50">

@@ -4,6 +4,7 @@ import { Suspense } from 'react';
 import { useState, useEffect } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import Link from 'next/link';
+import Image from 'next/image';
 import { useAuth } from '@/context/AuthContext';
 import { useToast } from '@/lib/toast';
 
@@ -213,9 +214,12 @@ function BookPageContent() {
           {/* Aircraft Info */}
           <div className="flex flex-col lg:flex-row gap-8 mb-8">
             {aircraft.images && aircraft.images.length > 0 ? (
-              <img
+              <Image
                 src={aircraft.images[0].url}
                 alt={aircraft.name}
+                width={256}
+                height={192}
+                unoptimized
                 className="w-full lg:w-64 h-48 object-cover rounded-lg"
               />
             ) : (

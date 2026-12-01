@@ -1,7 +1,5 @@
 import { NextResponse } from 'next/server';
-import { cookies } from 'next/headers';
-import { getIronSession } from 'iron-session';
-import { sessionOptions, SessionData } from '@/lib/session';
+import { SessionData } from '@/lib/session';
 import { prisma } from '@/lib/prisma';
 import { z, ZodError } from 'zod';
 import {
@@ -10,7 +8,6 @@ import {
   successResponse,
   validationError,
   notFoundResponse,
-  verifyOwnership,
 } from '@/lib/api-helpers';
 import { evaluateUserBadges } from '@/lib/badges';
 

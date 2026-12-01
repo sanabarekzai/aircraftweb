@@ -38,6 +38,7 @@ export async function GET() {
       }),
       prisma.badge.findMany({
         orderBy: [{ tier: 'asc' }, { name: 'asc' }],
+        include: { _count: { select: { earnedBy: true } } },
       }),
       prisma.userBadge.findMany({
         where: { userId: session.user.id },
@@ -68,6 +69,7 @@ export async function GET() {
         description: badge.description,
         icon: badge.icon,
         tier: badge.tier,
+        holdersCount: badge._count.earnedBy,
         earned: earnedMap.has(badge.id),
         earnedAt: earnedMap.get(badge.id)?.toISOString() ?? null,
       })),

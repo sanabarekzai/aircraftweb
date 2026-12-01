@@ -11,6 +11,7 @@ interface ProfileBadge {
   description: string;
   icon: string;
   tier: string;
+  holdersCount: number;
   earned: boolean;
   earnedAt: string | null;
 }
@@ -138,7 +139,9 @@ export default function ProfilePage() {
                           Earned {new Date(badge.earnedAt).toLocaleDateString()}
                         </div>
                       ) : (
-                        <div className="text-xs text-slate-600 mt-2">Locked</div>
+                        <div className="text-xs text-slate-600 mt-2">
+                          Locked · {badge.holdersCount} holders
+                        </div>
                       )}
                     </div>
                   ))}

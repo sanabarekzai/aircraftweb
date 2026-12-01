@@ -43,7 +43,10 @@ export async function GET(
       prisma.favorite.count({ where: { userId: user.id } }),
       prisma.rating.count({ where: { userId: user.id } }),
       prisma.review.count({ where: { userId: user.id, status: 'PUBLISHED' } }),
-      prisma.badge.findMany({ orderBy: [{ tier: 'asc' }, { name: 'asc' }] }),
+      prisma.badge.findMany({
+        orderBy: [{ tier: 'asc' }, { name: 'asc' }],
+        include: { _count: { select: { earnedBy: true } } },
+      }),
       prisma.userBadge.findMany({
         where: { userId: user.id },
         select: { badgeId: true, earnedAt: true },
@@ -102,6 +105,7 @@ export async function GET(
             name: badge.name,
             icon: badge.icon,
             tier: badge.tier,
+            holdersCount: badge._count.earnedBy,
             earnedAt: eb.earnedAt.toISOString(),
           };
         })

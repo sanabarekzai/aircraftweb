@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { useParams } from 'next/navigation';
 import { useAuth } from '@/context/AuthContext';
 
@@ -214,10 +215,12 @@ export default function PublicProfilePage() {
                   className="group bg-slate-800/50 rounded-lg overflow-hidden border border-slate-700 hover:border-accent-cyan transition-colors"
                 >
                   {aircraft.image ? (
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img
+                    <Image
                       src={aircraft.image}
                       alt={aircraft.name}
+                      width={400}
+                      height={128}
+                      unoptimized
                       className="w-full h-32 object-cover"
                     />
                   ) : (

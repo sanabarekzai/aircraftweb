@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useCallback } from 'react';
 import Link from 'next/link';
-import { useAuth } from '@/context/AuthContext';
+import Image from 'next/image';
 
 interface Aircraft {
   id: string;
@@ -31,7 +31,6 @@ const CATEGORIES = ['ALL', 'EXPERIMENTAL', 'SUPERSONIC', 'MILITARY', 'COMMERCIAL
 const ERAS = ['ALL', 'EARLY', 'GOLDEN_AGE', 'JET_AGE', 'MODERN'];
 
 export default function SearchPage() {
-  const { user } = useAuth();
   const [aircraft, setAircraft] = useState<Aircraft[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [filters, setFilters] = useState<SearchFilters>({
@@ -106,13 +105,6 @@ export default function SearchPage() {
       minRange: '',
       tag: '',
     });
-  };
-
-  const getImageUrl = (aircraft: Aircraft) => {
-    if (aircraft.images && aircraft.images.length > 0) {
-      return aircraft.images[0].url;
-    }
-    return '/placeholder-aircraft.jpg';
   };
 
   return (
@@ -289,10 +281,13 @@ export default function SearchPage() {
                 >
                   <div className="relative h-48 overflow-hidden">
                     {plane.images && plane.images.length > 0 ? (
-                      <img
+                      <Image
                         src={plane.images[0].url}
                         alt={plane.name}
-                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                        fill
+                        sizes="(max-width: 768px) 100vw, 33vw"
+                        unoptimized
+                        className="object-cover group-hover:scale-105 transition-transform duration-300"
                       />
                     ) : (
                       <div className="w-full h-full bg-slate-800 flex items-center justify-center">

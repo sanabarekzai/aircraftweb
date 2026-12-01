@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 
 interface AircraftImage {
   url: string;
@@ -105,12 +106,13 @@ export function FeaturedAircraft() {
     <div className="bg-panel rounded-lg overflow-hidden shadow-sm hover:shadow-md transition-shadow">
       <div className="relative aspect-video bg-slate-700/50">
         {aircraft.coverImage && !aircraft.coverImage.url.startsWith('TODO_VERIFY_') ? (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img
+          <Image
             src={aircraft.coverImage.url}
             alt={`Featured aircraft: ${aircraft.name}`}
-            className="w-full h-full object-cover"
-            loading="lazy"
+            fill
+            sizes="(max-width: 768px) 100vw, 50vw"
+            unoptimized
+            className="object-cover"
           />
         ) : (
           <div className="w-full h-full flex items-center justify-center bg-slate-800/50">

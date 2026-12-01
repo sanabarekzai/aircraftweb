@@ -78,6 +78,12 @@ export default function ProfilePage() {
               <p className="text-slate-500 text-sm">
                 Joined: {new Date(profileData.joinedAt).toLocaleDateString()}
               </p>
+              <Link
+                href={`/u/${encodeURIComponent(profileData.username)}`}
+                className="inline-block text-sm text-accent-cyan hover:underline mt-2"
+              >
+                View my public profile →
+              </Link>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">

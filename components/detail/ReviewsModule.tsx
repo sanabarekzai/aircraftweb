@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect, useCallback } from 'react';
+import Link from 'next/link';
 import { useAuth } from '@/context/AuthContext';
 import { useToast } from '@/lib/toast';
 
@@ -282,7 +283,12 @@ export function ReviewsModule({ aircraftId }: ReviewsModuleProps) {
             >
               <div className="flex items-center justify-between mb-2">
                 <div className="flex items-center gap-2">
-                  <span className="text-sm font-medium text-white">{review.username}</span>
+                  <Link
+                    href={`/u/${encodeURIComponent(review.username)}`}
+                    className="text-sm font-medium text-white hover:text-accent-cyan transition-colors"
+                  >
+                    {review.username}
+                  </Link>
                   {isOwn && (
                     <span className="text-xs bg-cyan-500/20 text-cyan-400 px-2 py-0.5 rounded-full">
                       You

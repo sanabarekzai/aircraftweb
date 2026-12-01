@@ -34,6 +34,7 @@ export default function Navbar() {
     { href: '/fleet', label: 'Fleet' },
     { href: '/search', label: 'Search' },
     { href: '/compare', label: 'Compare' },
+    { href: '/community', label: 'Community' },
     { href: '/logbook', label: 'Logbook' },
     { href: '/bookings', label: 'Bookings' },
     { href: '/profile', label: 'Profile' },

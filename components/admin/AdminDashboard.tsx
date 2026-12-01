@@ -6,15 +6,17 @@ import { OverviewTab, type AdminStats } from '@/components/admin/OverviewTab';
 import { AircraftTab } from '@/components/admin/AircraftTab';
 import { BookingsTab } from '@/components/admin/BookingsTab';
 import { UsersTab } from '@/components/admin/UsersTab';
+import { BadgesTab } from '@/components/admin/BadgesTab';
 import { ModerationTab } from '@/components/admin/ModerationTab';
 
-type TabKey = 'overview' | 'aircraft' | 'bookings' | 'users' | 'moderation';
+type TabKey = 'overview' | 'aircraft' | 'bookings' | 'users' | 'badges' | 'moderation';
 
 const TABS: { key: TabKey; label: string }[] = [
   { key: 'overview', label: 'Overview' },
   { key: 'aircraft', label: 'Aircraft' },
   { key: 'bookings', label: 'Bookings' },
   { key: 'users', label: 'Users' },
+  { key: 'badges', label: 'Badges' },
   { key: 'moderation', label: 'Moderation' },
 ];
 
@@ -73,6 +75,7 @@ export function AdminDashboard() {
           {activeTab === 'aircraft' && <AircraftTab onRefresh={refreshStats} />}
           {activeTab === 'bookings' && <BookingsTab onRefresh={refreshStats} />}
           {activeTab === 'users' && <UsersTab />}
+          {activeTab === 'badges' && <BadgesTab />}
           {activeTab === 'moderation' && <ModerationTab onRefresh={refreshStats} />}
         </div>
       </div>

@@ -26,6 +26,7 @@ interface EarnedBadge {
   name: string;
   icon: string;
   tier: string;
+  holdersCount: number;
   earnedAt: string;
 }
 
@@ -193,6 +194,8 @@ export default function PublicProfilePage() {
                     <div className="text-sm font-medium text-white">{badge.name}</div>
                     <div className="text-xs text-slate-400">
                       {new Date(badge.earnedAt).toLocaleDateString()}
+                      {' · '}
+                      Held by {badge.holdersCount}
                     </div>
                   </div>
                 </div>
